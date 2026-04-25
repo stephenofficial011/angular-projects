@@ -1,0 +1,45 @@
+<h1>welcome</h1>
+<form [formGroup]="bookingForm" (ngSubmit)="submitForm()">
+  <label style="margin-right:5px;pading-top:5px"> Passenger Name</label>
+  <input type="text" formControlName="passengerName" />
+  <div *ngIf="f['passengerName'].touched && f['passengerName'].invalid">
+    Please give correct value..
+  </div>
+
+  <br />
+
+  <label style="margin-right:5px;pading-top:5px"> Travel Date </label>
+  <input type="date" formControlname="traveldate" />
+  <div *ngIf="f['traveldate'].touched && f['traveldate'].invalid">
+    Please give correct Date value..
+  </div>
+
+  <br />
+  <label
+    >Food type
+
+    <label
+      ><input type="radio" value="non-veg" formControlName="foodType" /> Non
+      veg</label
+    >
+    <label
+      ><input type="radio" value="veg" formControlName="foodType" />Veg</label
+    >
+    <label
+      ><input type="radio" value="both" formControlName="foodType" />Veg & Non
+      veg</label
+    >
+  </label>
+
+  <br />
+  <label>Food varities </label>
+
+  <select formControlName="varities">
+    <option value="">--select--</option>
+    <option value="egg">EGG</option>
+    <option value="fish">Fish</option>
+  </select>
+
+  <br />
+  <button type="submit">Submit</button>
+</form>
